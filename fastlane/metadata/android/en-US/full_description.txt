@@ -1,0 +1,9 @@
+Compare lamps, check your workspace lighting or follow changes in daylight. Lightmeter displays illuminance in lux and, where available, colour temperature in kelvin.
+
+On Xiaomi 13 with compatible HyperOS firmware, the RGB view plots a colour trace and channel history. Set a neutral reference to compare light sources.
+
+Flicker and IR require a compatible ARM64 Xiaomi sensor interface and root access. Lightmeter requests root on launch by default. You can decline and use the Android sensor readings, or turn off automatic capture under Menu → Diagnostics.
+
+Inspect stable frequency peaks, modulation depth and estimated PWM duty cycle. The IR index is a relative measurement. Results depend on the phone and firmware.
+
+Readings stay on the device. Export CSV files through the Android document picker. No account or network permission is required.

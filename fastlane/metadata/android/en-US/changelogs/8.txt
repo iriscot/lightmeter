@@ -1,0 +1,4 @@
+• Added a launcher icon, larger navigation targets and in-app help.
+• Fixed the Diagnostics panel and added a setting for automatic root capture.
+• Clarified missing sensor and root access messages.
+• Built both optical capture helpers from source in the offline release build.

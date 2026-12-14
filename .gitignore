@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+build/
+local.properties
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.iml
+app/src/main/assets/see_*
+__pycache__/

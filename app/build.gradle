@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.iriscot.lightmeter'
+    compileSdk 35
+    ndkVersion '27.3.13750724'
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/seeAssets')
+
+    defaultConfig {
+        applicationId 'org.iriscot.lightmeter'
+        minSdk 26
+        targetSdk 34
+        versionCode 8
+        versionName '1.5.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+def buildSeeHelpers = tasks.register('buildSeeHelpers', Exec) {
+    inputs.files(fileTree('src/main/cpp'), rootProject.file('build-native-helper.sh'))
+    outputs.dir(layout.buildDirectory.dir('generated/seeAssets'))
+    environment 'ANDROID_NDK_HOME', new File(android.sdkDirectory, "ndk/${android.ndkVersion}")
+    commandLine 'bash', rootProject.file('build-native-helper.sh'),
+        layout.buildDirectory.dir('generated/seeAssets').get().asFile
+}
+tasks.named('preBuild').configure { dependsOn(buildSeeHelpers) }
